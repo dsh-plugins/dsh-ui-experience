@@ -104,7 +104,7 @@ interface ClientContext {
     register(ns: string, dicts: Record<string, Record<string, string>>): () => void
     bind(ns: string): (key: string) => string
   }
-  timer: { interval(callback: () => void, delay: number): () => void }
+  std: { timer: { interval(callback: () => void, delay: number): () => void } }
   slots: {
     inject(key: string, callback: () => (() => void) | Iterable<() => void>): () => void
     register(options: { name: string; id: string; order?: number; locale?: string }, component: unknown): () => void
@@ -1115,7 +1115,7 @@ function registerClient(): void {
           order: 10.6,
           locale: 'ui-experience',
         }, MotionRow)), 'ui-experience: motion row')
-        ctx.effect(() => ctx.timer.interval(() => { void poll() }, POLL_MS), 'ui-experience: palette polling')
+        ctx.effect(() => ctx.std.timer.interval(() => { void poll() }, POLL_MS), 'ui-experience: palette polling')
         ctx.effect(() => {
           return () => {
             disposed = true
@@ -1131,7 +1131,7 @@ function registerClient(): void {
       }
 
       return {
-        inject: ['slots', 'locale', 'timer', 'theme', 'remote'],
+        inject: ['slots', 'locale', 'std:timer', 'theme', 'remote'],
         async apply(ctx: ClientContext) {
           const theme = ctx.get('theme') as ThemeLike | undefined
           if (theme === undefined) {
