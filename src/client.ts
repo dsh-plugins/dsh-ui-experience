@@ -112,7 +112,7 @@ interface ClientContext {
   remote: ClientRemoteLike
 }
 
-declare const console: { error(...values: unknown[]): void }
+declare const console: { error(...values: unknown[]): void; warn(...values: unknown[]): void }
 
 declare const document: {
   head: { appendChild(node: unknown): unknown }
@@ -588,7 +588,7 @@ function registerClient(): void {
           if (answer.status !== 'ok') {
             if (answer.message !== lastPaletteProblem) {
               lastPaletteProblem = answer.message
-              console.error(`ui-experience: palette unavailable: ${answer.message}`)
+              console.warn(`ui-experience: palette unavailable: ${answer.message}`)
             }
             publish({ problem: answer.message })
             return
